@@ -1,0 +1,15 @@
+.gradle/
+.idea/
+local.properties
+**/build/
+*.iml
+.DS_Store
+*.jks
+*.keystore
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Release signing material: never commit
+baki-release*
+*.credentials.txt
