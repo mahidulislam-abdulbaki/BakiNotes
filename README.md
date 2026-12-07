@@ -52,6 +52,12 @@ This independent release implements local notes and tasks, one-time and recurrin
 ## Dependencies
 This project uses AndroidX, Jetpack Compose, Room, DataStore, WorkManager and Gson. Their own upstream license notices remain applicable to those third-party dependencies. No third-party source implementation is vendored into this repository.
 
+## GitHub Actions CI/CD
+
+- Push বা pull request to `main`: unit tests চালায় এবং Debug APK artifact প্রকাশ করে।
+- `v*` Git tag push: signing secrets দিয়ে signed Release APK তৈরি করে, SHA-256 checksum বানায় এবং APK-সহ GitHub Release প্রকাশ করে।
+- Release setup, required secrets এবং commands-এর জন্য `GITHUB_CICD_SETUP_BN.md` দেখুন।
+
 ## Publishing on GitHub
 Create an empty GitHub repository, unzip this project, then:
 ```bash
