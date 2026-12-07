@@ -3,46 +3,66 @@ name: Android CI
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
   pull_request:
-    branches: [ main ]
+    branches:
+      - main
 
 permissions:
   contents: read
 
 jobs:
   test-and-build:
+    name: Test and Build Android APK
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Checkout source code
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Java 17
+      # 2. Setup Java 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
+      # 3. Setup Android SDK
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
+      # 4. Install required SDK packages
       - name: Install Android SDK packages
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
+      # 5. Setup Gradle
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      # 6. Fix Gradle wrapper permission
+      - name: Grant Gradle execute permission
+        run: chmod +x ./gradlew
+
+      # 7. Check Gradle version
+      - name: Check Gradle
+        run: ./gradlew --version
+
+      # 8. Run unit tests
       - name: Run unit tests
         run: ./gradlew test --no-daemon
 
-      - name: Assemble debug APK
+      # 9. Build debug APK
+      - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: Upload debug APK
+      # 10. Upload debug APK
+      - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: baki-notes-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 14
