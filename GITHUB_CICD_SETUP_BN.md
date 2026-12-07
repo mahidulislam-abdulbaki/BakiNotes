@@ -82,3 +82,9 @@ Release workflow-এ শুধু `contents: write` দেওয়া হয়
 ## ৬. Build verification
 
 এই workflow source-এ Android API 35, Build Tools 35.0.0 এবং JDK 17 ব্যবহার করে; এগুলো বর্তমান project configuration-এর সঙ্গে মেলে। এই ZIP প্রস্তুত করার সময় GitHub-hosted runner-এ workflow চালানো হয়নি। তাই প্রথম push-এর পর Actions log দেখে বাস্তব build/test success নিশ্চিত করতে হবে।
+
+## Room KSP `Empty schema file` সমাধান
+
+Room Gradle Plugin `2.6.1` যুক্ত করা হয়েছে এবং `room.schemaLocation`-এর পুরোনো সরাসরি KSP argument সরানো হয়েছে। এখন Room Gradle Plugin variant অনুযায়ী schema directory তৈরি করবে, যাতে Debug ও Release KSP একই schema JSON-এ write না করে। CI-তে `test` task `--max-workers=1` দিয়ে চালানো হয় অতিরিক্তভাবে parallel task race এড়াতে।
+
+Room schema JSON ফাইলগুলো `app/schemas/`-এ generated হবে। এগুলো source control-এ commit করুন, বিশেষত migration history/auto-migration ব্যবহারের জন্য। কোনো schema JSON ফাইল খালি বা 0-byte হলে সেটি commit করবেন না; Room দিয়ে পুনরায় generate করে valid JSON commit করুন।

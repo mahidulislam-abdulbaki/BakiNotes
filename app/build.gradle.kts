@@ -3,6 +3,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.devtools.ksp")
+    id("androidx.room")
 }
 android {
     namespace = "com.mahidul.bakinotes"
@@ -42,9 +43,10 @@ android {
     kotlinOptions { jvmTarget = "17" }
     packaging { resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}") }
 }
-// Room schema JSON (v1, v2 ...) সংরক্ষণ হয়, যাতে migration পরে যাচাই করা যায়।
-ksp {
-    arg("room.schemaLocation", "$projectDir/schemas")
+// Room schema JSON variant অনুযায়ী আলাদা directory-তে export হয়।
+// এতে Debug ও Release KSP একই JSON ফাইলে একসঙ্গে write করে না।
+room {
+    schemaDirectory("$projectDir/schemas")
 }
 
 dependencies {
